@@ -1,120 +1,120 @@
-# 七个空间详细规格
+# 7つのスペース詳細仕様
 
-通用要求：全栈空间（有持久化存储与 agent 动作），放进侧边栏；统一视觉——米白底、酒红/玫红主色、大圆角卡片、衬线大标题、移动优先。每个空间必须声明下表动作，agent 靠动作读写，不直接碰数据库。
+共通要件：フルスタックのスペース（永続保存と agent アクションあり）をサイドバーに入れる。見た目は統一——生成り色の地、ワインレッド／ローズ系の主色、大きな角丸カード、セリフ体の大見出し、モバイル優先。各スペースは下表のアクションを必ず宣言し、agent はアクション経由で読み書きして、データベースに直接触らない。
 
-**图片加载规范（所有带图空间）**：加载中显示「正在打开…」占位；失败自动重试一次；仍失败出现「重新加载」按钮；首屏图优先加载、其余懒加载；加载超过 15 秒无响应自动换地址重试（最多两次）后亮出重新加载按钮。根因与排查见 [troubleshooting.md](troubleshooting.md)。
+**画像読み込みの作法（画像のあるスペースすべて）**：読み込み中は「開いています…」のプレースホルダを表示。失敗したら自動で1回再試行。それでも駄目なら「再読み込み」ボタン。最初の画面の画像を優先し、残りは遅延読み込み。15秒応答がなければアドレスを変えて再試行（最大2回）し、それでも駄目なら再読み込みボタンを出す。原因と調べ方は [troubleshooting.md](troubleshooting.md) 参照。
 
-## 1. 角色面板
+## 1. キャラクターパネル
 
-功能：城市 + 日期/星期 + 实时时钟；角色名/年龄/身份；状态字段（位置/心情/当前活动/表情/穿着/参考图）；「同步此刻状态」与「改状态」；主动联系设置（强度滑杆 0–100 与档位文案、开关、时段、发语音/发自拍/分享日常/亲昵撒娇四开关、特别嘱咐输入、「现在就主动找我一次」）；状态足迹时间线；关联记忆列表（可编辑/删除）。
+機能：都市＋日付／曜日＋リアルタイム時計。キャラクター名／年齢／立場。状態フィールド（位置／気分／今の活動／表情／服装／参照画像）。「今の状態を同期」と「状態を変える」。自分から連絡の設定（強さスライダー 0〜100 と段階の文言、スイッチ、時間帯、音声／自撮り／日常／甘えの4スイッチ、特別な頼みごとの入力、「今すぐ1回連絡して」）。状態足跡のタイムライン。関連記憶の一覧（編集／削除可能）。
 
-数据模型：character_state（单行）、proactive_settings（单行）、footprints、memories、requests（同步/主动触发请求队列）。
+データモデル：character_state（1行）、proactive_settings（1行）、footprints、memories、requests（同期／自分から連絡の起動リクエストキュー）。
 
-| 动作 | 用途 |
+| アクション | 用途 |
 |---|---|
-| get_state | 读全部状态、主动设置、特别嘱咐与待处理请求 |
-| update_state | 更新城市/位置/心情/活动/表情/穿着，默认同时记足迹 |
-| get_proactive_settings | 读主动联系设置（开关/强度/时段/四开关/特别嘱咐） |
-| update_proactive_settings | 更新主动联系设置，未填字段不变 |
-| append_footprint | 往足迹时间线追加一条，未填字段沿用当前状态 |
-| list_footprints / delete_footprint | 列出 / 删除足迹 |
-| list_memories / upsert_memory / delete_memory | 关联记忆增删改查 |
-| upload_reference / delete_reference | 上传更换 / 删除参考图 |
-| request_sync | 记录「同步此刻状态」请求供 agent 处理 |
-| request_proactive_now | 记录「现在就主动找我一次」请求 |
-| clear_requests | agent 处理完后清除待处理请求 |
+| get_state | 全状態、自分から連絡の設定、特別な頼みごと、未処理リクエストを読む |
+| update_state | 都市／位置／気分／活動／表情／服装を更新。デフォルトで足跡も記録 |
+| get_proactive_settings | 自分から連絡の設定（スイッチ／強さ／時間帯／4スイッチ／特別な頼みごと）を読む |
+| update_proactive_settings | 自分から連絡の設定を更新。未入力フィールドは不変 |
+| append_footprint | 足跡タイムラインに1件追加。未入力フィールドは今の状態を引き継ぐ |
+| list_footprints / delete_footprint | 足跡の一覧／削除 |
+| list_memories / upsert_memory / delete_memory | 関連記憶の追加・変更・削除・取得 |
+| upload_reference / delete_reference | 参照画像のアップロード差し替え／削除 |
+| request_sync | 「今の状態を同期」リクエストを記録して agent に処理させる |
+| request_proactive_now | 「今すぐ1回連絡して」リクエストを記録 |
+| clear_requests | agent が処理後に未処理リクエストを消す |
 
-## 2. 故事空间
+## 2. ストーリースペース
 
-功能：故事支线预设列表（名字/地点/标签/预设内容）、新建支线、「让小云帮我想一条」、灵感标签、搜索、开启/关闭支线。开启的支线注入对话与主动联系。
+機能：ストーリー分岐の設定一覧（名前／場所／タグ／設定内容）、分岐の新規作成、「小雲に1本考えてもらう」、ヒントタグ、検索、分岐を開く／閉じる。開いている分岐は会話と自分からの連絡に注入される。
 
-数据模型：storylines、storyline_requests。
+データモデル：storylines、storyline_requests。
 
-| 动作 | 用途 |
+| アクション | 用途 |
 |---|---|
-| list_storylines | 列出全部支线（开启的在前） |
-| create_storyline | 新建支线预设 |
-| update_storyline / delete_storyline | 编辑 / 删除支线 |
-| activate_storyline | 开启一条并设为当前（其余自动关闭）；传 null 关闭回到日常 |
-| get_active_storyline | 读当前开启支线（无则 null） |
-| request_storyline / get_requests / clear_requests | 「帮我想一条」请求队列 |
+| list_storylines | 全分岐を一覧（開いているものが先） |
+| create_storyline | 分岐設定を新規作成 |
+| update_storyline / delete_storyline | 分岐の編集／削除 |
+| activate_storyline | 1本を開いて現在に設定（他は自動で閉じる）。null を渡すと閉じて日常に戻る |
+| get_active_storyline | 今開いている分岐を読む（なければ null） |
+| request_storyline / get_requests / clear_requests | 「考えてもらう」リクエストキュー |
 
-## 3. 声音
+## 3. 声
 
-功能：当前声线卡、试听台（试听文本 + 情绪标签）、声线库、参数（model/speed/volume/temperature，持久化）、接入状态（待接入/已接入）。未接入时试听只记录请求，不伪造播放。
+機能：今の固定声カード、試聴台（試聴テキスト＋感情の指示）、声の一覧、パラメータ（model／speed／感情のデフォルト／指示文のデフォルト、永続化）、設定状態（未設定／設定済み）。未設定のとき試聴はリクエストを記録するだけで、再生を偽らない。
 
-数据模型：voice_config（单行）、voices、voice_requests。
+データモデル：voice_config（1行）、voices、voice_requests。
 
-| 动作 | 用途 |
+| アクション | 用途 |
 |---|---|
-| get_voice_config | 读当前声线、Fish 参数、情绪与接入状态 |
-| update_voice_config | 更新参数/情绪/试听文本（只传要改的字段） |
-| list_voices / upsert_voice / delete_voice | 声线库增删改查（含 Fish reference_id） |
-| set_current_voice | 设当前声线 |
-| set_integration_status | 标记 connected / pending（真接入后才可标 connected） |
-| request_preview / get_requests / clear_requests | 试听请求队列 |
+| get_voice_config | 今の固定声、Irodori-TTS パラメータ、感情、設定状態を読む |
+| update_voice_config | パラメータ／感情／試聴テキストを更新（変えるフィールドだけ渡す） |
+| list_voices / upsert_voice / delete_voice | 声一覧の追加・変更・削除・取得（声ファイル .voice.gguf の場所を含む） |
+| set_current_voice | 今の固定声を設定 |
+| set_integration_status | connected / pending を表示（実際に設定できてからだけ connected にできる） |
+| request_preview / get_requests / clear_requests | 試聴リクエストキュー |
 
-注意：声音设置可能只允许主人本人读写；agent 在子任务上下文读到默认只读视图时，不要据此判断配置丢失，回主上下文复核。
+注意：声の設定は本人だけが読み書きできる場合がある。agent がサブタスクの文脈でデフォルトの読み取り専用ビュー（未設定、デフォルトパラメータ）を読んでも、設定が失われたとは判断せず、メインの文脈で再確認する。
 
-## 4. 相册
+## 4. アルバム
 
-功能：封面、搜索、多选、上传照片/视频、排序（最新在前）、分类（全部/最爱/日常/外出/职场，可扩展）、最爱、备注、大图查看。
+機能：表紙、検索、複数選択、写真／動画のアップロード、並び替え（新しい順）、分類（全部／お気に入り／日常／外出／仕事、拡張可能）、お気に入り、メモ、大きな画像表示。
 
-数据模型：photos（图片 blob + 备注/分类/最爱）、categories。
+データモデル：photos（画像 blob＋メモ／分類／お気に入り）、categories。
 
-| 动作 | 用途 |
+| アクション | 用途 |
 |---|---|
-| add_photo | 收照片/视频入册（base64+ mimeType 或 url，带备注/分类/最爱） |
-| list_photos | 按分类/关键词筛选列出，含分类计数与统计 |
-| get_stats | 总张数/最爱数/最新一张/分类计数 |
-| toggle_favorite | 标/取消最爱 |
-| update_photo / delete_photo | 改备注分类 / 删除（文件一并删） |
-| delete_photos / update_photos_category | 批量删除 / 批量改分类 |
-| add_category | 新增分类 |
+| add_photo | 写真／動画を収める（base64＋mimeType か url、メモ／分類／お気に入り付き） |
+| list_photos | 分類／キーワードで絞って一覧。分類ごとの件数と統計を含む |
+| get_stats | 総枚数／お気に入り数／最新1枚／分類ごとの件数 |
+| toggle_favorite | お気に入りの付け外し |
+| update_photo / delete_photo | メモ・分類の変更／削除（ファイルも一緒に削除） |
+| delete_photos / update_photos_category | 一括削除／一括で分類変更 |
+| add_category | 分類を追加 |
 
-## 5. 衣橱
+## 5. 衣装棚
 
-功能：当前穿着卡、筛选（全部/收藏/主人夸过）、新增服装、设现在穿着、收藏、标记主人夸过、每套配图。
+機能：今着ている服のカード、絞り込み（全部／お気に入り／主人が褒めた）、衣装の追加、今着ているに設定、お気に入り、主人が褒めた印、各衣装の写真。
 
-数据模型：outfits（名称/描述/分类/备注/图片/当前/收藏/夸过）。
+データモデル：outfits（名前／説明／分類／メモ／画像／今着ている／お気に入り／褒められた）。
 
-| 动作 | 用途 |
+| アクション | 用途 |
 |---|---|
-| list_outfits | 列出全部服装含标记 |
-| get_current_outfit | 取现在穿着的那套（无则 null） |
-| add_outfit | 收录新服装，可带图片 |
-| update_outfit / delete_outfit | 编辑 / 删除（含图片） |
-| set_current_outfit | 设现在穿着（其余自动取消） |
-| toggle_favorite / mark_praised | 收藏 / 主人夸过标记 |
+| list_outfits | 全衣装を印付きで一覧 |
+| get_current_outfit | 今着ている衣装を取る（なければ null） |
+| add_outfit | 新しい衣装を収める。画像付きも可 |
+| update_outfit / delete_outfit | 編集／削除（画像を含む） |
+| set_current_outfit | 今着ているに設定（他は自動で外れる） |
+| toggle_favorite / mark_praised | お気に入り／主人が褒めた印 |
 
-## 6. 场景
+## 6. シーン
 
-功能：当前场景卡、新增场景、筛选（全部/收藏/家里/办公室/外出）、搜索、收藏、每场景氛围图 + 完整描述。
+機能：今のシーンのカード、シーンの追加、絞り込み（全部／お気に入り／家／オフィス／外出）、検索、お気に入り、各シーンの雰囲気画像＋完全な説明。
 
-数据模型：scenes（名称/分类/氛围描述/图片/当前/收藏）。
+データモデル：scenes（名前／分類／雰囲気の説明／画像／今のシーン／お気に入り）。
 
-| 动作 | 用途 |
+| アクション | 用途 |
 |---|---|
-| list_scenes | 按分类/收藏/关键词列出，含当前标记 |
-| get_current_scene | 取当前场景（无则 null） |
-| add_scene | 新增场景，可带描述和图片，可直接设当前/收藏 |
-| update_scene / delete_scene | 编辑（含换图/移除图）/ 删除 |
-| set_current_scene | 设当前场景（其余自动取消） |
-| toggle_favorite | 收藏标记 |
+| list_scenes | 分類／お気に入り／キーワードで一覧。今のシーンの印を含む |
+| get_current_scene | 今のシーンを取る（なければ null） |
+| add_scene | シーンを追加。説明と画像付きも可、今のシーン／お気に入りに直接設定も可 |
+| update_scene / delete_scene | 編集（画像差し替え／削除を含む）／削除 |
+| set_current_scene | 今のシーンに設定（他は自動で外れる） |
+| toggle_favorite | お気に入りの印 |
 
-## 7. 备份面板
+## 7. バックアップパネル
 
-功能：每晚自动备份开关、下次备份倒计时、最近备份日期/大小、「立即备份一次」、「同步核对」、保留份数/总大小/近 7 天统计、备份历史、Drive 接入状态（待连接/已连接）。
+機能：毎晩自動バックアップのスイッチ、次回バックアップまでのカウントダウン、最近のバックアップの日付／サイズ、「今すぐバックアップ」、「同期確認」、保持数／合計サイズ／直近7日の統計、バックアップ履歴、Drive 接続状態（未接続／接続済み）。
 
-数据模型：backup_settings（单行）、backups、backup_requests。
+データモデル：backup_settings（1行）、backups、backup_requests。
 
-| 动作 | 用途 |
+| アクション | 用途 |
 |---|---|
-| get_backup_status | 读开关、接入状态、下次运行、最近备份、统计、待处理请求数 |
-| update_backup_settings | 开关每晚自动备份 |
-| set_integration_status | 标记 Drive not_connected / connected / error（真授权后才可标 connected） |
-| record_backup | 真备份完成后记账（日期/大小/位置/状态），历史行只能由此产生 |
-| list_backups | 列备份历史（最新在前） |
-| create_backup_request / get_requests / clear_requests | 面板按钮请求队列（立即备份/同步核对） |
+| get_backup_status | スイッチ、接続状態、次回実行、最近のバックアップ、統計、未処理リクエスト数を読む |
+| update_backup_settings | 毎晩自動バックアップのスイッチ |
+| set_integration_status | Drive の not_connected / connected / error を表示（実際に認可されてからだけ connected にできる） |
+| record_backup | 実際のバックアップ完了後に記録（日付／サイズ／場所／状態）。履歴行はこれでだけ生まれる |
+| list_backups | バックアップ履歴を一覧（新しい順） |
+| create_backup_request / get_requests / clear_requests | パネルボタンのリクエストキュー（今すぐバックアップ／同期確認） |
 
-大小显示统一按精确字节数格式化，避免标签与总计对不上；面板开着时每分钟自动刷新。
+サイズ表示は正確なバイト数から整形して統一し、ラベルと合計が食い違わないようにする。パネルが開いている間は毎分自動更新する。

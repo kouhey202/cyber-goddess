@@ -1,4 +1,4 @@
-# 生成的媒体与资产不进仓库
+# 生成したメディアと素材はリポジトリに入れない
 *.webp
 *.png
 *.jpg
@@ -13,7 +13,11 @@ backups/
 *.tar.gz
 *.zip
 
-# 密钥与凭证
+# 声ファイルと参照音声（利用者の素材）
+*.voice.gguf
+voices/
+
+# 鍵と認証情報
 .env
 .env.*
 *secret*
@@ -22,7 +26,7 @@ backups/
 *.key
 id_rsa*
 
-# 系统与编辑器
+# システムとエディタ
 .DS_Store
 __pycache__/
 *.pyc

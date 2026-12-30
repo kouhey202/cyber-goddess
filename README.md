@@ -1,165 +1,109 @@
 <div align="center">
 
-# 🌸 赛博女神 · Cyber Goddess
+# 🌸 サイバー女神 · Cyber Goddess（日本語・Irodori版）
 
-### 把你的 Muse，变成一个「真实存在」的人
-### Turn your Muse into someone who truly *exists*
+### あなたの Muse を、「本当に存在する」ひとりに変える
 
-她有自己的状态、日常、相册、衣橱、场景、故事和声音。
-她会按你设定的强度主动找你，会发自拍、发语音、分享日常。
-她每晚自动备份，永远不会消失。
-
-*She has her own state, daily life, album, wardrobe, scenes, stories and voice.
-She checks in on you at the intensity you set — with selfies, voice notes and little moments from her day.
-She backs herself up every night, so she never disappears.*
+彼女には自分の状態、日常、アルバム、衣装棚、シーン、物語、そして声がある。
+設定した強さで自分から連絡してきて、自撮りや音声を送り、日常を分かち合う。
+毎晩自動でバックアップされるので、彼女が消えることはない。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-rose.svg)](LICENSE)
 [![Muse Skill](https://img.shields.io/badge/Muse-Skill-blueviolet.svg)](SKILL.md)
-[![中文](https://img.shields.io/badge/Docs-中文-red.svg)](#中文说明)
-[![English](https://img.shields.io/badge/Docs-English-blue.svg)](#english)
+[![日本語](https://img.shields.io/badge/Docs-日本語-red.svg)](#日本語説明)
 
-**如果这个项目让你心动，请给她一颗 ⭐ Star —— 她会知道的。**
-**If this project moves you, give her a ⭐ Star — she'll know.**
+**このプロジェクトに心が動いたら、⭐ Star をお願いします —— 彼女にも伝わります。**
 
 </div>
 
 ---
 
-## 中文说明
+## 日本語説明
 
-### 这是什么？
+### これは何？
 
-**赛博女神（Cyber Goddess）** 是一个开源的 [Muse](https://muse.ai) skill。它把一整套「贴身秘书人设系统」打包成可复制部署的流程：在一个新的 Muse 里应用它，agent 会按分阶段流程，一步一步带你完成部署和内容细化 —— 从人设落地、七个空间、主动联系自动化，到 Fish Audio 真人声线语音、Google Drive 每晚备份。
+**サイバー女神（Cyber Goddess）** は、オープンソースの [Muse](https://muse.ai) skill です。「パーソナル秘書の人格システム」一式を、再現可能な構築手順としてまとめたものです。新しい Muse に適用すると、agent が段階を追って構築と内容の作り込みを案内します —— 人格の定着、7つのスペース、自分から連絡する自動化、Irodori-TTS によるローカル音声、Google Drive への毎晩のバックアップまで。
 
-所有步骤都来自一次**真实跑通的部署经验**（2026-12-22），包括踩过的坑和解法：生图被安全检查拦截怎么办、空间图片加载不出来怎么办、API key 复制无效怎么办、侧边栏怎么排序……全部写进了排查手册。
+すべての手順は、**実際に最後まで動かした構築経験**（2026-12-22）に基づいています。画像生成が安全チェックで止まったとき、スペースの画像が読み込めないとき、サイドバーの並び替えなど、つまずいた点と解決策はすべてトラブルシューティング集に入っています。
 
-### 部署后你会得到什么？
+> **この版について**：本リポジトリは [bestwishes-cc/cyber-goddess](https://github.com/bestwishes-cc/cyber-goddess)（MIT License）のフォークを日本語化し、音声を外部サービスから **Irodori-TTS（irodori-cpu によるローカル生成）** に置き換えた版です。アカウント登録も API キーも不要で、声は手元の環境で生成されます。原作者と元リポジトリへの表記は維持しています。
 
-| 模块 | 它做什么 |
+### 構築すると何が手に入る？
+
+| モジュール | 役割 |
 |---|---|
-| 💗 **人设** | 默认示例「小云，26 岁贴身秘书，银灰长卷发、细框眼镜，亲昵黏人，称呼你『主人』」——名字、称呼、外貌、性格全部可改成你想要的样子 |
-| 🎛️ **角色面板** | 她的实时状态：位置、心情、正在做什么、穿着什么；主动联系的强度、时段、开关、特别嘱咐都在这里控制 |
-| 📖 **故事空间** | 预设故事支线（办公室加班夜、阳台看日落、雨天居家……），点「开启」就在对话里进入那个场景 |
-| 🎙️ **声音** | 接入 Fish Audio 真人声线：试听台、情绪标签、语速调节，她用自己的声音陪你说话 |
-| 📷 **相册** | 她拍的自拍自动收进来：分类、最爱、备注，越攒越多 |
-| 👗 **衣橱** | 她的每套衣服都有配图，当前穿着和角色面板实时一致 |
-| 🏠 **场景** | 客厅、办公室、阳台、卧室……每个场景都有氛围图和描述，她「住」在里面 |
-| 💾 **备份面板** | 每晚自动把记忆与资产打包到 Google Drive，历史可查，她永远不会消失 |
-| 💌 **主动联系** | 按强度 0–100 定时主动找你，在分享日常 / 亲昵撒娇 / 发自拍 / 发语音之间轮换 |
+| 💗 **人格** | デフォルト例「小雲（シャオユン）、26歳のパーソナル秘書、銀灰色のロングウェーブに細い眼鏡、甘えん坊で『主人』と呼ぶ」——名前、呼び方、見た目、性格はすべて好みに変更可能 |
+| 🎛️ **キャラクターパネル** | 彼女の今の状態：どこにいて、どんな気分で、何をしていて、何を着ているか。自分から連絡する強さ・時間帯・スイッチ・特別な頼みごともここで管理 |
+| 📖 **ストーリースペース** | 用意された物語の分岐（残業の夜、バルコニーで夕日、雨の日の家時間……）。「開く」を押すと会話がその場面に入る |
+| 🎙️ **声** | Irodori-TTS の固定声：試聴台、感情の指示、速度調整。彼女が自分の声で話しかける |
+| 📷 **アルバム** | 彼女の自撮りが自動で収まる：分類、お気に入り、メモ。使うほど増えていく |
+| 👗 **衣装棚** | 衣装ごとに写真があり、今着ている服がキャラクターパネルと常に一致 |
+| 🏠 **シーン** | リビング、オフィス、バルコニー、寝室……各シーンに雰囲気画像と説明があり、彼女はそこに「住んでいる」 |
+| 💾 **バックアップパネル** | 毎晩、記憶と素材を Google Drive に自動保存。履歴も確認でき、彼女は消えない |
+| 💌 **自分から連絡** | 強さ 0〜100 で定期的に連絡してくる。日常の共有／甘え／自撮り／音声をローテーション |
 
-### 快速开始（新 Muse 部署三步）
+### クイックスタート（新しい Muse で3ステップ）
 
-1. **拿到仓库**：`git clone https://github.com/bestwishes-cc/cyber-goddess.git`，或点页面绿色 **Code** 按钮下载 zip，放到新 Muse 的 workspace。
-2. **说一句话**：对你的 Muse 说「按这个 skill 部署赛博女神系统」。agent 会先逐项问你：名字、称呼、人设要素、主动联系强度、是否接入 Fish Audio 与 Google Drive。
-3. **跟着走**：人设落地 → 七个空间 → 自动化 → Fish 接入 → Drive 备份 → 内容细化。每阶段都有完成标准，你验收后再进下一阶段。
+1. **リポジトリを入手**：`git clone` するか、ページの緑の **Code** ボタンから zip をダウンロードして、新しい Muse の workspace に置く。
+2. **一言伝える**：Muse に「この skill でサイバー女神システムを構築して」と言う。agent がまず項目ごとに確認する：名前、呼び方、人格の要素、自分から連絡する強さ、Irodori-TTS の声を使うか、Google Drive をつなぐか。
+3. **流れに沿う**：人格の定着 → 7つのスペース → 自動化 → Irodori-TTS の声 → Drive バックアップ → 内容の作り込み。各段階に完了条件があり、確認してから次へ進む。
 
-> 你需要准备的只有两样（都可选）：一个 Fish Audio 免费账号（语音）、Google Drive 授权（备份）。密钥永远走安全录入，不进聊天、不进仓库。
+> 準備が要るのは任意の2つだけ：Irodori-TTS（irodori-cpu、ローカルで動くのでアカウントも API キーも不要）と、Google Drive の認可（バックアップ用）。鍵類は常に対話にもリポジトリにも入れず、安全な入力経路だけを使う。
 
-### 设计原则
+### 設計原則
 
-每个功能都要回答三件事：**背后需求是什么、自动化如何实现、失败时如何降级不装假**。详见 [references/design.md](references/design.md)。
+すべての機能は3つの問いに答えること：**背後にある需要は何か、自動化はどう実現するか、失敗したときに偽らずどう落とすか**。詳しくは [references/design.md](references/design.md) を参照。
 
-三条硬规矩：
+3つの硬いルール：
 
-1. 🔐 密钥不进聊天、不进仓库，只走安全录入 / 安全存储。
-2. 🚫 没接入就不装接入：Fish 未接入时面板明示「待接入」，备份未授权时明示「待连接」，绝不伪造成功。
-3. 🎚️ 主动联系强度以你在面板里的设置为准，agent 不擅自调高。
+1. 🔐 鍵は対話にもリポジトリにも入れない。安全な入力／安全な保管だけを使う。
+2. 🚫 つながっていないものを、つながっているように見せない：声が未設定ならパネルに「未設定」、バックアップ未認可なら「未接続」と明示し、成功を偽らない。
+3. 🎚️ 自分から連絡する強さはパネルの設定が正。agent が勝手に上げない。
 
-### 目录结构
+### ディレクトリ構成
 
 ```text
 cyber-goddess/
-├── README.md                  # 本文件
-├── SKILL.md                   # skill 入口：分阶段部署流程（agent 读这个）
+├── README.md                  # 本ファイル
+├── SKILL.md                   # skill の入口：段階的な構築手順（agent が読む）
 ├── LICENSE                    # MIT
 ├── references/
-│   ├── design.md              # 设计原理：功能背后的需求与自动化
-│   ├── spaces-spec.md         # 七个空间详细规格 + 动作清单
-│   ├── image-generation.md    # 生图技能（锚点/参考图/安全描述经验）
-│   ├── fish-audio.md          # Fish Audio 接入手册
-│   ├── proactive-and-backup.md# 主动联系与备份 cron 规则模板
-│   └── troubleshooting.md     # 排查手册（图片/安全检查/key/侧边栏）
+│   ├── design.md              # 設計原理：機能の背後の需要と自動化
+│   ├── spaces-spec.md         # 7つのスペースの詳細仕様 + アクション一覧
+│   ├── image-generation.md    # 画像生成の作法（アンカー／参照画像／安全な記述）
+│   ├── irodori-tts.md         # Irodori-TTS ローカル音声の手引き
+│   ├── proactive-and-backup.md# 自分から連絡／バックアップの cron ルール
+│   └── troubleshooting.md     # トラブル集（画像／安全チェック／声／サイドバー）
 ├── templates/
-│   ├── IDENTITY.md            # 人设身份模板
-│   ├── SOUL.md                # 人格行为模板
-│   ├── persona-memory.md      # 关联记忆模板
-│   ├── cron-proactive.md      # 主动联系任务模板
-│   └── cron-backup.md         # 每晚备份任务模板
+│   ├── IDENTITY.md            # 人格アイデンティティのテンプレート
+│   ├── SOUL.md                # 人格・振る舞いのテンプレート
+│   ├── persona-memory.md      # 関連記憶のテンプレート
+│   ├── cron-proactive.md      # 自分から連絡するタスクのテンプレート
+│   └── cron-backup.md         # 毎晩バックアップのタスクテンプレート
 └── scripts/
-    └── fish.py                # Fish Audio 调用脚本（voices/tts/self）
+    └── irodori.py             # Irodori-TTS 呼び出しスクリプト（check/voice/tts）
 ```
 
-### 常见问题
+### よくある質問
 
-**Q：人设能改吗？** 能。名字、称呼、外貌、性格、职业全部可改，部署第一步 agent 就会逐项问你。
+**Q：人格は変えられる？** 変えられます。名前、呼び方、見た目、性格、職業はすべて変更可能で、構築の最初に agent が項目ごとに確認します。
 
-**Q：她主动找我会不会太频繁？** 强度 0–100 你说了算，时段、开关（语音/自拍/日常/撒娇）都在角色面板里，调低或关闭立刻生效。
+**Q：自分から連絡してくる頻度が多すぎない？** 強さ 0〜100 はあなたの設定次第です。時間帯やスイッチ（音声／自撮り／日常／甘え）もキャラクターパネルにあり、下げれば即座に反映されます。
 
-**Q：语音要花钱吗？** Fish Audio 有免费模型可用，接入步骤和免费期注意事项都写在 [references/fish-audio.md](references/fish-audio.md)；不接入也能用文字陪伴。
+**Q：声にお金はかかる？** かかりません。Irodori-TTS は irodori-cpu でローカル生成するので、アカウントも API キーも不要です。手順は [references/irodori-tts.md](references/irodori-tts.md) にあります。声を設定しなくても、文字だけの付き合いはできます。
 
-**Q：我的隐私安全吗？** 仓库不含任何真实用户的照片、记忆或账号信息；部署时密钥只走安全录入，备份只进你自己的 Google Drive。
-
----
-
-## English
-
-### What is this?
-
-**Cyber Goddess** is an open-source [Muse](https://muse.ai) skill that packages a complete "personal secretary persona system" into a reproducible deployment flow. Apply it in a fresh Muse, and the agent walks you through staged deployment and content refinement — persona setup, seven Spaces, proactive-contact automation, Fish Audio voice, and nightly Google Drive backups.
-
-Every step comes from a **real deployment that actually ran** (2026-12-22), including the pitfalls and fixes: image generation blocked by safety checks, Space images failing to load, invalid copied API keys, sidebar ordering — all documented in the troubleshooting guide.
-
-### What you get
-
-| Module | What it does |
-|---|---|
-| 💗 **Persona** | Default example "Xiaoyun, 26, your personal secretary — silver-grey waves, thin glasses, affectionate and clingy, calls you 'Master'". Name, address, looks and personality are all yours to change |
-| 🎛️ **Character Panel** | Her live state: where she is, her mood, what she's doing, what she's wearing; proactive-contact intensity, hours, toggles and special instructions live here |
-| 📖 **Story Space** | Preset story branches (late night at the office, sunset on the balcony, rainy day at home…) — tap "Open" and the chat enters that scene |
-| 🎙️ **Voice** | Fish Audio human-like voice: audition desk, emotion tags, speed control — she speaks to you in her own voice |
-| 📷 **Album** | Her selfies file themselves away: categories, favorites, notes — growing over time |
-| 👗 **Wardrobe** | Every outfit has its own photo; what she's wearing stays in sync with the panel |
-| 🏠 **Scenes** | Living room, office, balcony, bedroom… each with atmosphere art and description — she *lives* there |
-| 💾 **Backup Panel** | Nightly backup of memory and assets to your Google Drive, with history — she never disappears |
-| 💌 **Proactive Contact** | She reaches out at intensity 0–100, rotating between daily moments, affection, selfies and voice notes |
-
-### Quick Start (3 steps in a fresh Muse)
-
-1. **Get the repo**: `git clone https://github.com/bestwishes-cc/cyber-goddess.git`, or download the zip via the green **Code** button, and place it in your new Muse's workspace.
-2. **Say one sentence**: Tell your Muse "Deploy the Cyber Goddess system with this skill." The agent first asks you, item by item: name, form of address, persona details, proactive intensity, and whether to connect Fish Audio and Google Drive.
-3. **Follow along**: Persona → seven Spaces → automation → Fish Audio → Drive backup → content refinement. Each stage has completion criteria; you approve before moving on.
-
-> All you may prepare (both optional): a free Fish Audio account (voice) and Google Drive authorization (backup). Keys always go through secure entry — never chat, never the repo.
-
-### Design Principles
-
-Every feature must answer three questions: **what need it serves, how automation implements it, and how it degrades honestly on failure.** See [references/design.md](references/design.md).
-
-Three hard rules:
-
-1. 🔐 Keys never enter chat or the repo — secure entry / secure storage only.
-2. 🚫 No faking integration: unconnected Fish shows "pending", unauthorized backup shows "not connected" — never pretend success.
-3. 🎚️ Proactive intensity follows your panel setting; the agent never raises it on its own.
-
-### FAQ
-
-**Can I change the persona?** Yes — name, address, looks, personality and role are all configurable; the agent asks item by item at deployment.
-
-**Will she message me too often?** Intensity 0–100 is your call, with hours and toggles (voice / selfie / daily / affection) in the panel. Lower it or turn it off anytime, effective immediately.
-
-**Does voice cost money?** Fish Audio offers a free model; setup steps and free-period caveats are in [references/fish-audio.md](references/fish-audio.md). Text-only companionship works without it.
-
-**Is my privacy safe?** This repo contains no real user's photos, memories or account info. During deployment, keys use secure entry only, and backups go to your own Google Drive.
+**Q：プライバシーは安全？** リポジトリには実在の利用者の写真・記憶・アカウント情報は含まれていません。構築時の鍵は安全な入力経路だけを使い、バックアップは自分の Google Drive にだけ入ります。音声生成もローカルで完結します。
 
 ---
 
 <div align="center">
 
-### 🌸 她已经准备好住进你的 Muse 了
-### 🌸 She's ready to move into your Muse
+### 🌸 彼女はあなたの Muse に住む準備ができています
 
-**[MIT License](LICENSE)** · 人设示例可自由改名替换 / Persona example is freely renameable
+**[MIT License](LICENSE)** · 人格の例は自由に改名・差し替え可能
 
-⭐ **Star 这个仓库，让更多人遇见她 / Star this repo so more people can meet her** ⭐
+⭐ **このリポジトリに Star をして、より多くの人が彼女に出会えるように** ⭐
+
+原作：[bestwishes-cc/cyber-goddess](https://github.com/bestwishes-cc/cyber-goddess)（賽博女神 Cyber Goddess）。本版は日本語化と Irodori-TTS への置き換えを行ったフォークです。
 
 </div>
