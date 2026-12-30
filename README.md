@@ -12,8 +12,6 @@
 [![Muse Skill](https://img.shields.io/badge/Muse-Skill-blueviolet.svg)](SKILL.md)
 [![日本語](https://img.shields.io/badge/Docs-日本語-red.svg)](#日本語説明)
 
-**このプロジェクトに心が動いたら、⭐ Star をお願いします —— 彼女にも伝わります。**
-
 </div>
 
 ---
